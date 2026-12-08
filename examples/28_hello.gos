@@ -5,9 +5,7 @@
 //
 //   gos run --main-thread examples/28_hello.gos
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 fn main() {
     let outcome = gpui::run("Hello, gpui", 460.0, 300.0, || {

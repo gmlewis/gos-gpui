@@ -7,11 +7,7 @@
 //
 //   gos run --main-thread examples/33_lists.gos
 
-use gpui
-use std::env
-use std::process
-use std::strings
-use ui
+use {gpui, std::env, std::process, ui}
 
 const ROWS: i64 = 20_000
 
@@ -40,9 +36,9 @@ fn describe(selected: i64) -> String {
 fn handle(events: Vec<String>, rows: i64) {
     for event in events {
         let id, data = gpui::event_parts(event)
-        let parts = strings::split(id, "-")
+        let parts = id.split("-")
         if parts.len() == 2 && parts[0] == "pick" {
-            if let Some(index) = strings::to_i64(parts[1]) {
+            if let Some(index) = parts[1].to_i64() {
                 // Rows are drawn newest-first, so the row's id counts back.
                 gpui::set_int("selected", rows - 1 - index)
             }

@@ -4,9 +4,7 @@
 // header, a table of contents, the content block spanning three rows, an ad
 // column, and a full-width footer.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// One grid cell. `border_dashed` + `rounded_md` are upstream's `block`.
 fn block(colour: String, extra: String) -> ui::El {

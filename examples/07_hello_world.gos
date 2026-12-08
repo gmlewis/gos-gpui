@@ -7,9 +7,7 @@
 // rebuilt every frame rather than held in an entity; the element tree is the
 // same.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// One swatch: `size_8` is 8 × 4px.
 fn square(colour: String, border: String) -> ui::El {

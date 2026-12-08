@@ -44,9 +44,7 @@
 //     and with Reset doing what upstream's own `on_reset_click` does — clear
 //     `recent_keystrokes` and reset the text (`input.rs:622-627`).
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 fn handle(events: Vec<String>) {
     for event in events {

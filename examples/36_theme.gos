@@ -7,9 +7,7 @@
 //
 //   gos run --main-thread examples/36_theme.gos
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 struct Palette {
     name: String

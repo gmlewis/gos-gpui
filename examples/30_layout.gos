@@ -6,9 +6,7 @@
 //
 //   gos run --main-thread examples/30_layout.gos
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 fn block(label: String, style: String) -> ui::El {
     ui::panel(style).text(label, "font=sm color=#11111b")

@@ -84,10 +84,7 @@
 //     **Invisible**: the same three lights in the same three
 //     colours.
 
-use gpui
-use std::math
-use std::process
-use ui
+use {gpui, std::math, std::process, ui}
 
 /// Upstream's `IMAGE`: the crate's own `examples/image/app-icon.png`. The
 /// binding takes a filesystem path, so this is the copy in `examples/assets/`.
@@ -98,11 +95,11 @@ use ui
 /// is refused — `takes(P)` against `fn takes(s: String)` asks you to
 /// `write *P`. The chained `.image(..)` of 04 and 11 takes the const as it
 /// stands.
-const APP_ICON: &str = "examples/assets/app-icon.png"
+const APP_ICON: String = "examples/assets/app-icon.png"
 
 /// Upstream's fourth cell, verbatim — the normal loader on a path that is not
 /// there. Its `Some(Err)` is what draws cell 4's fallback subtree.
-const MISSING: &str = "this/file/really/shouldn't/exist/or/won't/be/an/image/I/hope"
+const MISSING: String = "this/file/really/shouldn't/exist/or/won't/be/an/image/I/hope"
 
 /// `LOADING_DELAY - Duration::from_millis(25)`, with `LOADING_DELAY` = 200ms
 /// (gpui-0.2.2 src/elements/img.rs:31): the cell that resolves before the
@@ -163,7 +160,7 @@ fn fallback() -> ui::El {
 /// or fallback subtree *inside* the image's bounds
 /// (gpui-0.2.2 src/elements/img.rs:366-401), which is what `render_image` does
 /// too.
-const CELL: &str = "size=48 border=1 bordercolor=red"
+const CELL: String = "size=48 border=1 bordercolor=red"
 
 /// Upstream's cell: `img(..).size_12().border_1().border_color(red())`.
 fn cell(style: String, body: ui::El) -> ui::El {
@@ -195,7 +192,7 @@ fn since_armed(id: String, now: f64) -> f64 {
 /// — which is upstream's point for this cell. The click is upstream's
 /// `remove_asset`, so the cell loads again from scratch.
 fn quick_cell(alpha: f64) -> ui::El {
-    ui::image_request(*APP_ICON, f"id=image-1 {CELL}", Some(loading(alpha)), Some(fallback()))
+    ui::image_request(APP_ICON, f"id=image-1 {CELL}", Some(loading(alpha)), Some(fallback()))
         .on_mouse("click", "reload.quick")
 }
 
@@ -204,7 +201,7 @@ fn quick_cell(alpha: f64) -> ui::El {
 /// port's loading subtree; from then on it is the real thing.
 fn slow_cell(arrived: bool, since: f64, alpha: f64) -> ui::El {
     if arrived {
-        return ui::image_request(*APP_ICON, f"id=image-2 {CELL}", Some(loading(alpha)), Some(fallback()))
+        return ui::image_request(APP_ICON, f"id=image-2 {CELL}", Some(loading(alpha)), Some(fallback()))
             .on_mouse("click", "reload.slow")
     }
     let body = if since < LOADING_DELAY_S {
@@ -221,7 +218,7 @@ fn slow_cell(arrived: bool, since: f64, alpha: f64) -> ui::El {
 /// port set.
 fn failing_cell(arrived: bool, since: f64, alpha: f64) -> ui::El {
     if arrived {
-        return ui::image_request(*MISSING, f"id=image-3 {CELL}", Some(loading(alpha)), Some(fallback()))
+        return ui::image_request(MISSING, f"id=image-3 {CELL}", Some(loading(alpha)), Some(fallback()))
             .on_mouse("click", "reload.fail")
     }
     let body = if since < LOADING_DELAY_S {
@@ -237,7 +234,7 @@ fn failing_cell(arrived: bool, since: f64, alpha: f64) -> ui::El {
 /// draws. Its click evicts `ImgResourceLoader`'s entry, which is what
 /// `gpui::image_evict` is.
 fn missing_cell(alpha: f64) -> ui::El {
-    ui::image_request(*MISSING, f"id=image-4 {CELL}", Some(loading(alpha)), Some(fallback()))
+    ui::image_request(MISSING, f"id=image-4 {CELL}", Some(loading(alpha)), Some(fallback()))
         .on_mouse("click", "reload.missing")
 }
 
@@ -256,21 +253,21 @@ fn main() {
         for event in gpui::take_events() {
             let id, _result = gpui::event_parts(event)
             if id == "reload.quick" {
-                gpui::image_evict(*APP_ICON)
+                gpui::image_evict(APP_ICON)
             } else if id == "reload.slow" {
                 // Only from a settled cell: two workers for one id would race to
                 // set one flag.
                 if gpui::state_bool("slow.arrived", false) {
-                    gpui::image_evict(*APP_ICON)
+                    gpui::image_evict(APP_ICON)
                     arm("slow", SLOW_MS)
                 }
             } else if id == "reload.fail" {
                 if gpui::state_bool("fail.arrived", false) {
-                    gpui::image_evict(*MISSING)
+                    gpui::image_evict(MISSING)
                     arm("fail", SLOW_MS)
                 }
             } else if id == "reload.missing" {
-                gpui::image_evict(*MISSING)
+                gpui::image_evict(MISSING)
             } else if id == "slow" || id == "fail" {
                 gpui::set_bool(f"{id}.arrived", true)
             }

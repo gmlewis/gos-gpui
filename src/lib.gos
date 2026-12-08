@@ -20,9 +20,7 @@
 //     shorthand for `.child(ui::text(..))`, which is what takes the `ui::`
 //     prefix off every leaf inside a chain.
 
-use gpui
-use std::strconv
-use std::strings
+use {gpui, std::strconv, std::sync}
 
 /// A handle to one element in the scene graph.
 pub struct El {
@@ -30,7 +28,7 @@ pub struct El {
 }
 
 pub fn el(handle: i64) -> El {
-    El { handle: handle }
+    El { handle }
 }
 
 impl El {
@@ -513,8 +511,8 @@ pub struct Event {
 
 pub fn new_event(target_id: i64, kind: i64, p_i64: i64, p_f64: f64, p_str: String) -> Event {
     Event {
-        target_id: target_id,
-        kind: kind,
+        target_id,
+        kind,
         payload_i64: p_i64,
         payload_f64: p_f64,
         payload_str: p_str,
@@ -522,7 +520,7 @@ pub fn new_event(target_id: i64, kind: i64, p_i64: i64, p_f64: f64, p_str: Strin
 }
 
 pub fn parse_event(raw: String) -> Event {
-    let parts = strings::split(raw, "|")
+    let parts = raw.split("|")
     let target_id = if parts.len() > 0 {
         match strconv::parse_i64(parts[0]) {
             Ok(v) => v,
@@ -572,11 +570,11 @@ pub fn parse_event(raw: String) -> Event {
     }
 
     Event {
-        target_id: target_id,
-        kind: kind,
-        payload_i64: payload_i64,
-        payload_f64: payload_f64,
-        payload_str: payload_str,
+        target_id,
+        kind,
+        payload_i64,
+        payload_f64,
+        payload_str,
     }
 }
 
@@ -601,14 +599,17 @@ struct ListenerEntry {
     cb: Fn(Event),
 }
 
-static mut LISTENERS: Vec<ListenerEntry> = #[]
+static LISTENERS: sync::MutexCell<Vec<ListenerEntry>> = sync::MutexCell::new(#[])
 
 /// Register an event callback for a specific target element handle and event kind.
-pub fn on(target_id: i64, kind: i64, listener: Fn(Event)) {
-    LISTENERS.push(ListenerEntry {
-        target_id: target_id,
-        kind: kind,
-        cb: listener,
+pub fn on(target_id: i64, kind: i64, listener: Fn(Event)) -> () {
+    LISTENERS.update(|mut v| {
+        v.push(ListenerEntry {
+            target_id,
+            kind,
+            cb: listener,
+        })
+        v
     })
 }
 
@@ -619,12 +620,12 @@ pub fn on_click(target_id: i64, listener: Fn(Event)) {
 
 /// Clear all registered event listeners.
 pub fn clear_listeners() {
-    LISTENERS = #[]
+    LISTENERS.set(#[])
 }
 
 /// Dispatches a single event to all matching registered listeners.
 pub fn dispatch_event(ev: Event) {
-    for entry in LISTENERS {
+    for entry in LISTENERS.get() {
         if entry.target_id == ev.target_id && entry.kind == ev.kind {
             let callback = entry.cb
             callback(ev)
@@ -643,11 +644,10 @@ pub fn poll_and_dispatch() -> i64 {
     count
 }
 
-static mut NEXT_MODEL_ID: i64 = 1
+static NEXT_MODEL_ID: sync::AtomicI64 = sync::AtomicI64::new(1)
 
 fn next_model_id() -> i64 {
-    NEXT_MODEL_ID += 1
-    NEXT_MODEL_ID
+    NEXT_MODEL_ID.fetch_add(1) + 1
 }
 
 /// Reactive Model holding state of type T in Gossamer.
@@ -710,7 +710,7 @@ pub fn create_model_for_window<T>(initial: T, window_id: i64) -> Model<T> {
         id: next_model_id(),
         state: initial,
         listeners: #[],
-        window_id: window_id,
+        window_id,
     }
 }
 
@@ -764,17 +764,17 @@ pub struct Rect {
 }
 
 pub fn point_new(x: f64, y: f64) -> Point {
-    Point { x: x, y: y }
+    Point { x, y }
 }
 
 pub fn size_new(width: f64, height: f64) -> Size {
-    Size { width: width, height: height }
+    Size { width, height }
 }
 
 pub fn rect_new(x: f64, y: f64, width: f64, height: f64) -> Rect {
     Rect {
-        origin: Point { x: x, y: y },
-        size: Size { width: width, height: height },
+        origin: Point { x, y },
+        size: Size { width, height },
     }
 }
 
@@ -878,14 +878,14 @@ pub fn displays() -> Vec<Display> {
     let mut list: Vec<Display> = Vec::from([])
     let mut i = 0
     while i < count {
-        let id = gpui::display_field(i, "id") as i64
+        let id = gpui::display_field(i, "id") as% i64
         let x = gpui::display_field(i, "x")
         let y = gpui::display_field(i, "y")
         let w = gpui::display_field(i, "w")
         let h = gpui::display_field(i, "h")
         let cs = gpui::display_color_space(id)
         list.push(Display {
-            id: id,
+            id,
             bounds: rect_new(x, y, w, h),
             color_space: cs,
         })
@@ -921,7 +921,7 @@ pub fn primary_display() -> Display {
             rect_new(0.0, 0.0, 1920.0, 1080.0)
         }
         Display {
-            id: id,
+            id,
             bounds: r,
             color_space: gpui::display_color_space(id),
         }
@@ -1059,14 +1059,14 @@ impl CanvasContext {
         let h = gpui::path_stroke(width)
         self.paths.push(h)
         self.backgrounds.push(color.clone())
-        PathContext { handle: h, is_stroke: true, color: color }
+        PathContext { handle: h, is_stroke: true, color }
     }
 
     pub fn begin_fill(&mut self, color: String) -> PathContext {
         let h = gpui::path_fill()
         self.paths.push(h)
         self.backgrounds.push(color.clone())
-        PathContext { handle: h, is_stroke: false, color: color }
+        PathContext { handle: h, is_stroke: false, color }
     }
 
     pub fn begin_path(&mut self) -> PathContext {

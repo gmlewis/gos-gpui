@@ -10,10 +10,7 @@
 //
 //   gos run --main-thread examples/34_animation.gos
 
-use gpui
-use std::math
-use std::process
-use ui
+use {gpui, std::math, std::process, ui}
 
 fn caption(content: String) -> ui::El {
     ui::text(content, "font=sm semibold color=#9399b2")

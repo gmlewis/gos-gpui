@@ -36,9 +36,7 @@
 // grey lights — a difference the flag *creates* rather than removes. Upstream
 // matching means `activate=true`, which is what plain `gpui::run` asks for.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// Upstream's `CloseWindow` action, which calls `window.remove_window()`. The
 /// last window going away is what quits upstream; with one window the stroke

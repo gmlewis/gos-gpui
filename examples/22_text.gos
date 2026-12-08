@@ -60,14 +60,12 @@
 //     therefore reads `text`, not `GPUI Typography`, which is only what text.rs
 //     calls its menu — and both bars agree once the port declares the same name.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 // ---- TextContext::default() -------------------------------------------
 
 /// The sentence every specimen repeats.
-const SENTENCE: &str = "The quick brown fox jumps over the lazy dog"
+const SENTENCE: String = "The quick brown fox jumps over the lazy dog"
 
 /// `TextContext::default()`: `font_size`, `line_height`, `type_scale`.
 const FONT_SIZE: f64 = 16.0
@@ -93,9 +91,9 @@ fn step_up_6() -> f64 { step_up_5() * TYPE_SCALE }
 fn specimen(scale: f64, invert: bool) -> ui::El {
     let size = FONT_SIZE * scale
     if invert {
-        ui::text(*SENTENCE, f"p=10 bg=black color=white fs={size} lh={LINE_HEIGHT}")
+        ui::text(SENTENCE, f"p=10 bg=black color=white fs={size} lh={LINE_HEIGHT}")
     } else {
-        ui::text(*SENTENCE, f"p=10 bg=white color=black fs={size} lh={LINE_HEIGHT}")
+        ui::text(SENTENCE, f"p=10 bg=white color=black fs={size} lh={LINE_HEIGHT}")
     }
 }
 

@@ -39,21 +39,19 @@
 // (`shadow=` in gpui-binding/src/style.rs), and it is that custom form which
 // makes the port possible.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 // ---- colours ----------------------------------------------------------
 
 /// `hsla(0.0, 0.5, 0.5, 0.3)` — the desaturated red on the first and the
 /// directional bands.
-const RED: &str = "hsla(0,0.5,0.5,0.3)"
+const RED: String = "hsla(0,0.5,0.5,0.3)"
 
 /// `hsla(0.0, 0.0, 0.0, 0.3)` — the black on the blur and spread bands.
-const BLACK: &str = "hsla(0,0,0,0.3)"
+const BLACK: String = "hsla(0,0,0,0.3)"
 
 /// The `hsla(0.0, 0.0, 0.0, 0.1)` hairline every shape wears as its border.
-const HAIRLINE: &str = "hsla(0,0,0,0.1)"
+const HAIRLINE: String = "hsla(0,0,0,0.1)"
 
 /// The last band's four stacked shadows, in upstream's order: red above,
 /// yellow to the right, green below, blue to the left — each `hsla(h, 1.0,
@@ -61,7 +59,7 @@ const HAIRLINE: &str = "hsla(0,0,0,0.1)"
 /// `0.0 / 360.`, `60.0 / 360.`, `120.0 / 360.` and `240.0 / 360.` to the digit
 /// where an `f32` stops caring; 60/360, 120/360 and 240/360 are 1/6, 1/3 and
 /// 2/3.
-const FOUR: &str = "shadow=hsla(0,1,0.5,0.3),0,-12,8,2|hsla(0.1666666667,1,0.5,0.3),12,0,8,2|hsla(0.3333333333,1,0.5,0.3),0,12,8,2|hsla(0.6666666667,1,0.5,0.3),-12,0,8,2"
+const FOUR: String = "shadow=hsla(0,1,0.5,0.3),0,-12,8,2|hsla(0.1666666667,1,0.5,0.3),12,0,8,2|hsla(0.3333333333,1,0.5,0.3),0,12,8,2|hsla(0.6666666667,1,0.5,0.3),-12,0,8,2"
 
 // ---- one shadow -------------------------------------------------------
 
@@ -123,11 +121,11 @@ fn band(extra: String, cases: Vec<ui::El>) -> ui::El {
 /// One shadow — 8px down, blur 8 — under each silhouette in turn.
 fn shapes() -> ui::El {
     band("w_full", #[
-        example("Square", square(shadow(*RED, 0, 8, 8, 0))),
-        example("Rounded 4", rounded_small(shadow(*RED, 0, 8, 8, 0))),
-        example("Rounded 8", rounded_medium(shadow(*RED, 0, 8, 8, 0))),
-        example("Rounded 16", rounded_large(shadow(*RED, 0, 8, 8, 0))),
-        example("Circle", circle(shadow(*RED, 0, 8, 8, 0))),
+        example("Square", square(shadow(RED, 0, 8, 8, 0))),
+        example("Rounded 4", rounded_small(shadow(RED, 0, 8, 8, 0))),
+        example("Rounded 8", rounded_medium(shadow(RED, 0, 8, 8, 0))),
+        example("Rounded 16", rounded_large(shadow(RED, 0, 8, 8, 0))),
+        example("Circle", circle(shadow(RED, 0, 8, 8, 0))),
     ])
 }
 
@@ -148,7 +146,7 @@ fn presets() -> ui::El {
 
 /// Black, 8px down, with the blur walked up.
 fn blur_case(blur: i64) -> ui::El {
-    example(f"Blur {blur}", circle(shadow(*BLACK, 0, 8, blur, 0)))
+    example(f"Blur {blur}", circle(shadow(BLACK, 0, 8, blur, 0)))
 }
 
 fn blurs() -> ui::El {
@@ -157,7 +155,7 @@ fn blurs() -> ui::El {
 
 /// Black, 8px down, blur 8, with the spread walked up.
 fn spread_case(spread: i64) -> ui::El {
-    example(f"Spread {spread}", circle(shadow(*BLACK, 0, 8, 8, spread)))
+    example(f"Spread {spread}", circle(shadow(BLACK, 0, 8, 8, spread)))
 }
 
 fn spreads() -> ui::El {
@@ -167,7 +165,7 @@ fn spreads() -> ui::El {
 /// The same spread walk on a square silhouette, so a spread past the corner is
 /// visible.
 fn square_spread_case(spread: i64) -> ui::El {
-    example(f"Square Spread {spread}", square(shadow(*BLACK, 0, 8, 8, spread)))
+    example(f"Square Spread {spread}", square(shadow(BLACK, 0, 8, 8, spread)))
 }
 
 fn square_spreads() -> ui::El {
@@ -176,7 +174,7 @@ fn square_spreads() -> ui::El {
 
 /// And on the 12px-rounded silhouette.
 fn rounded_spread_case(spread: i64) -> ui::El {
-    example(f"Rounded Large Spread {spread}", rounded_large(shadow(*BLACK, 0, 8, 8, spread)))
+    example(f"Rounded Large Spread {spread}", rounded_large(shadow(BLACK, 0, 8, 8, spread)))
 }
 
 fn rounded_spreads() -> ui::El {
@@ -186,37 +184,37 @@ fn rounded_spreads() -> ui::El {
 /// The four directions, each an 8px offset with blur 8.
 fn directions() -> ui::El {
     band("", #[
-        example("Left", circle(shadow(*RED, -8, 0, 8, 0))),
-        example("Right", circle(shadow(*RED, 8, 0, 8, 0))),
-        example("Top", circle(shadow(*RED, 0, -8, 8, 0))),
-        example("Bottom", circle(shadow(*RED, 0, 8, 8, 0))),
+        example("Left", circle(shadow(RED, -8, 0, 8, 0))),
+        example("Right", circle(shadow(RED, 8, 0, 8, 0))),
+        example("Top", circle(shadow(RED, 0, -8, 8, 0))),
+        example("Bottom", circle(shadow(RED, 0, 8, 8, 0))),
     ])
 }
 
 fn square_directions() -> ui::El {
     band("", #[
-        example("Square Left", square(shadow(*RED, -8, 0, 8, 0))),
-        example("Square Right", square(shadow(*RED, 8, 0, 8, 0))),
-        example("Square Top", square(shadow(*RED, 0, -8, 8, 0))),
-        example("Square Bottom", square(shadow(*RED, 0, 8, 8, 0))),
+        example("Square Left", square(shadow(RED, -8, 0, 8, 0))),
+        example("Square Right", square(shadow(RED, 8, 0, 8, 0))),
+        example("Square Top", square(shadow(RED, 0, -8, 8, 0))),
+        example("Square Bottom", square(shadow(RED, 0, 8, 8, 0))),
     ])
 }
 
 fn rounded_directions() -> ui::El {
     band("", #[
-        example("Rounded Large Left", rounded_large(shadow(*RED, -8, 0, 8, 0))),
-        example("Rounded Large Right", rounded_large(shadow(*RED, 8, 0, 8, 0))),
-        example("Rounded Large Top", rounded_large(shadow(*RED, 0, -8, 8, 0))),
-        example("Rounded Large Bottom", rounded_large(shadow(*RED, 0, 8, 8, 0))),
+        example("Rounded Large Left", rounded_large(shadow(RED, -8, 0, 8, 0))),
+        example("Rounded Large Right", rounded_large(shadow(RED, 8, 0, 8, 0))),
+        example("Rounded Large Top", rounded_large(shadow(RED, 0, -8, 8, 0))),
+        example("Rounded Large Bottom", rounded_large(shadow(RED, 0, 8, 8, 0))),
     ])
 }
 
 /// Four shadows at once, one per side, on three silhouettes.
 fn multiples() -> ui::El {
     band("", #[
-        example("Circle Multiple", circle(*FOUR)),
-        example("Square Multiple", square(*FOUR)),
-        example("Rounded Large Multiple", rounded_large(*FOUR)),
+        example("Circle Multiple", circle(FOUR)),
+        example("Square Multiple", square(FOUR)),
+        example("Rounded Large Multiple", rounded_large(FOUR)),
     ])
 }
 

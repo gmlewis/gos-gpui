@@ -1,7 +1,6 @@
 // Unit tests for keyboard bindings, action dispatch, and application menus.
 
-use gpui
-use ui
+use {gpui, ui}
 
 #[test]
 fn keymap_plan_parsing() {

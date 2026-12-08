@@ -30,16 +30,14 @@
 //     difference the port could remove. Invisible, and the same class as
 //     `08_image_loading`'s pulse.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
-const GIF: &str = "examples/assets/black-cat-typing.gif"
+const GIF: String = "examples/assets/black-cat-typing.gif"
 
 fn main() {
     let outcome = gpui::run("", 1536.0, 864.0, || {
         ui::panel("size=full")
-            .image(*GIF, "id=gif size=full")
+            .image(GIF, "id=gif size=full")
             |> ui::root
     })
 

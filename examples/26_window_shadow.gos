@@ -88,9 +88,7 @@
 //     title bar's material included. Without the flag the title bar's material
 //     alone differs by 18,478px.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// Upstream's window: `Bounds::centered(None, size(px(600.0), px(600.0)), cx)`.
 const WINDOW: f64 = 600.0

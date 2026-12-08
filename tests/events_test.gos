@@ -1,7 +1,6 @@
 // Unit tests for the event queue ring buffer, pointer events, and event dispatch engine.
 
-use gpui
-use ui
+use {gpui, ui}
 
 #[test]
 fn event_queue_fifo_and_payload_integrity() {

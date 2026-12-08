@@ -59,11 +59,7 @@
 //
 // Nothing else in the binding is missing for this example.
 
-use gpui
-use std::env
-use std::math::rand
-use std::process
-use ui
+use {gpui, std::env, std::math::rand, std::process, ui}
 
 // ---- the table's shape ------------------------------------------------
 
@@ -133,7 +129,7 @@ fn uniform(row: i64, slot: i64, lo: f64, hi: f64) -> f64 {
 
 /// `rng.random_range(lo..hi)`, for integers.
 fn uniform_int(row: i64, slot: i64, lo: i64, hi: i64) -> i64 {
-    lo + ((hi - lo) as f64 * draw(row, slot)) as i64
+    lo + ((hi - lo) as f64 * draw(row, slot)) as% i64
 }
 
 // ---- one quote --------------------------------------------------------

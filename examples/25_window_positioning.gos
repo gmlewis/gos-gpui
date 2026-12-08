@@ -71,9 +71,7 @@
 //     no size is not a thing here — but the host is never ordered, so that number
 //     is not a pixel of the pair.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// Upstream's `size`.
 const WINDOW_W: f64 = 350.0
@@ -86,7 +84,7 @@ const MARGIN: f64 = 150.0
 /// background. `display=` is not here because it differs per window — `positioned`
 /// appends `display=<index>`, which is upstream's `display_id: Some(screen.id())`
 /// for the screen that window's bounds were computed against.
-const OPTIONS: &str = "kind=popup focus=false movable=false titlebar=none background=transparent"
+const OPTIONS: String = "kind=popup focus=false movable=false titlebar=none background=transparent"
 
 /// A positioned window's view.
 ///

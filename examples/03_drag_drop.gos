@@ -55,10 +55,7 @@
 //     here. Handlers are plain functions over the shared state store, which is
 //     how every port in this repo reaches across a frame.
 
-use gpui
-use std::math
-use std::process
-use ui
+use {gpui, std::math, std::process, ui}
 
 /// Upstream's `[gpui::blue(), gpui::red(), gpui::green()]`.
 fn name_of(ix: i64) -> String {

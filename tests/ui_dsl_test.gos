@@ -1,7 +1,6 @@
 // Unit tests for the declarative UI DSL, fluent chaining, layout, modal overlays, and style tokens.
 
-use gpui
-use ui
+use {gpui, ui}
 
 #[test]
 fn element_tree_construction_and_hierarchy() {

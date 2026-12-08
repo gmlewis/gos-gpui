@@ -1,7 +1,6 @@
 // Unit tests for modal prompt queues and native file dialog options.
 
-use gpui
-use ui
+use {gpui, ui}
 
 #[test]
 fn prompt_queue_and_answers() {

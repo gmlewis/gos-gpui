@@ -47,12 +47,10 @@
 // is upstream's state for it as well (the default handle has tab_index 0 and
 // tab_stop false).
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// Upstream's opening line, verbatim.
-const MESSAGE: &str = "Press `Tab`, `Shift-Tab` to switch focus."
+const MESSAGE: String = "Press `Tab`, `Shift-Tab` to switch focus."
 
 /// Upstream's `tab_stop_style`, in the style language: 3px of gpui's `blue()` where the box is
 /// focused, and the plain 1px black border it wears otherwise. Built afresh every frame, which is

@@ -64,9 +64,7 @@
 //   * The button and the event log are this port's additions. Upstream's demo
 //     runs once, unprompted, and has no event to log.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// Upstream's `Change { increment: 2 }`, and its `counter.count += 2`.
 const INCREMENT: i64 = 2

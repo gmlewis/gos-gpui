@@ -23,12 +23,10 @@
 //   * Upstream ids the root `div("page")`; the binding assigns element ids
 //     itself, so none is passed. Layout is unaffected.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// Upstream's one string, with Rust's `\`-continuations collapsed.
-const TEXT: &str = "The longest word 你好世界这段是中文，こんにちはこの段落は日本語です in any of the major English language dictionaries is pneumonoultramicroscopicsilicovolcanoconiosis, a word that refers to a lung disease contracted from the inhalation of very fine silica particles, a url https://github.com/zed-industries/zed/pull/35724?query=foo&bar=2, specifically from a volcano; medically, it is the same as silicosis."
+const TEXT: String = "The longest word 你好世界这段是中文，こんにちはこの段落は日本語です in any of the major English language dictionaries is pneumonoultramicroscopicsilicovolcanoconiosis, a word that refers to a lung disease contracted from the inhalation of very fine silica particles, a url https://github.com/zed-industries/zed/pull/35724?query=foo&bar=2, specifically from a volcano; medically, it is the same as silicosis."
 
 fn main() {
     let outcome = gpui::run("", 800.0, 600.0, || {
@@ -51,7 +49,7 @@ fn main() {
             // `.text_xl().whitespace_nowrap().overflow_hidden()`
             .text(f"NOWRAP: {TEXT}", "shrink=0 font=xl ws=nowrap overflow=hidden border=1 bordercolor=black")
             // `div().text_xl().w_full()`, unclipped, wrapped to the window.
-            .text(*TEXT, "font=xl w=full")
+            .text(TEXT, "font=xl w=full")
             |> ui::root
     })
 

@@ -8,11 +8,7 @@
 //
 // Keyboard: 1 / 2 / 3 switch panes, d toggles the theme.
 
-use gpui
-use std::env
-use std::math
-use std::process
-use ui
+use {gpui, std::env, std::math, std::process, ui}
 
 const EVENTS: i64 = 5_000
 

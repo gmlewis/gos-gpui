@@ -21,10 +21,7 @@
 //     (The examples whose upstream *does* call `cx.activate(false)` are the ones
 //     that need the opposite: `activate=true` puts the lights back.)
 
-use gpui
-use std::env
-use std::process
-use ui
+use {gpui, std::env, std::process, ui}
 
 const DEFAULT_DEPTH: i64 = 50
 

@@ -46,9 +46,7 @@
 // `window.text_system()`, not `ShapedLine`, not `paint_text`: the port needs
 // none of them.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 fn main() {
     let outcome = gpui::run("", 800.0, 600.0, || {

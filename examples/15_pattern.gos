@@ -27,9 +27,7 @@
 // `green().opacity(0.16)` exactly — not the `#00800029` (alpha 41/255) the hex
 // spelling would give, since a hex alpha is a byte; see `gpui::hsla`.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// One slash tile. Upstream's `div().w(px(..)).h(px(..)).bg(pattern_slash(..))`,
 /// with no border: the container has it.

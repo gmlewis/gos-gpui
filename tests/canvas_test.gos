@@ -1,7 +1,6 @@
 // Unit tests for vector canvas drawing, Bézier paths, and paint operations.
 
-use gpui
-use ui
+use {gpui, ui}
 
 #[test]
 fn vector_path_builder_raw_ffi() {

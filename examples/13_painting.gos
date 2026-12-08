@@ -45,11 +45,7 @@
 // which needed a cubic Bézier — `gpui::path_cubic_to` is what the binding has
 // for it.
 
-use gpui
-use std::math
-use std::process
-use std::strings
-use ui
+use {gpui, std::math, std::process, ui}
 
 // ---- the black quads --------------------------------------------------
 //
@@ -373,7 +369,7 @@ fn logo() -> i64 {
     let mut i = 0
     let mut commands = 0
     while i < data.len() {
-        let op = data[i] as i64
+        let op = data[i] as% i64
         commands = commands + 1
         match op {
             0 => {
@@ -535,7 +531,7 @@ fn main() {
                         // do, `on_keys` raising key-down only.
                         let mut px = x
                         let mut py = y
-                        if strings::contains(gpui::pointer_mods(event.clone()), "shift") {
+                        if gpui::pointer_mods(event.clone()).contains("shift") {
                             let sx = gpui::state_float("start.x", 0.0)
                             let sy = gpui::state_float("start.y", 0.0)
                             if math::abs(px - sx) > math::abs(py - sy) {

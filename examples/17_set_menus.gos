@@ -35,9 +35,7 @@
 //     binary is `set_menus`, the port's is the shared `gos-runner`. Both bars read
 //     `set_menus`; the Apple menu's "Force Quit set_menus" agrees.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 fn main() {
     // The word at the left of the menu bar is the *application's* name, which macOS

@@ -1,8 +1,6 @@
 // Unit tests for window options, window geometry, display queries, and settings persistence.
 
-use gpui
-use std::fs
-use ui
+use {gpui, std::fs, ui}
 
 #[test]
 fn window_options_parsing() {

@@ -18,10 +18,7 @@
 //   * As in every port here, a Gossamer frame rebuilds the tree rather than
 //     re-rendering a retained `Entity<PaintingViewer>`.
 
-use gpui
-use std::env
-use std::process
-use ui
+use {gpui, std::env, std::process, ui}
 
 const COUNT: i64 = 2000
 

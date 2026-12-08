@@ -90,10 +90,7 @@
 //     main panel's buttons were 0 either way, because their boxes hug the text.
 //     The rest of the button chrome is upstream's.
 
-use gpui
-use std::process
-use std::strings
-use ui
+use {gpui, std::process, ui}
 
 /// Upstream's `button(text, on_click)`. A frame's clicks arrive as events here,
 /// so the id is how a click reaches the program; the style is upstream's
@@ -234,7 +231,7 @@ fn handle_events() {
         } else if id == "btn_prompt_zh" {
             gpui::prompt("", "Are you sure?", "确定;取消")
         } else if id == "prompt" {
-            let parts = strings::split(data, "|")
+            let parts = data.split("|")
             if parts.len() >= 2 {
                 if parts[1] == "0" {
                     println("You have clicked Ok")

@@ -14,9 +14,7 @@
 // A widget that changes state calls back into GPUI, which schedules the next
 // frame for you; nothing needs redrawing by hand.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 fn stat(label: String, value: String, colour: String) -> ui::El {
     ui::column("items=center gap=2")

@@ -9,9 +9,7 @@
 // Upstream positions it from `bounds.size.width` rather than `origin.x`; that
 // is reproduced as written.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 /// One of the two solid swatches, its label in the middle. Upstream asks for
 /// `div().size_full().rounded_xl().flex().items_center().justify_center()`, and the

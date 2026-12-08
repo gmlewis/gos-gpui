@@ -9,9 +9,7 @@
 // table. `ui::column`, `ui::row` and friends are just containers with a style
 // string; `ui::rect` is an empty styled box.
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 struct Hue {
     name: String

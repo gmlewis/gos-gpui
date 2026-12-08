@@ -1,7 +1,6 @@
 // Unit tests for state management, reactive stores, history (undo/redo), and pub/sub.
 
-use gpui
-use ui
+use {gpui, ui}
 
 struct CounterState {
     count: i64,

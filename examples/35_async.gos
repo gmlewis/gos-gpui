@@ -11,9 +11,7 @@
 //
 //   gos run --main-thread examples/35_async.gos
 
-use gpui
-use std::process
-use ui
+use {gpui, std::process, ui}
 
 fn caption(content: String) -> ui::El {
     ui::text(content, "font=sm semibold color=#9399b2")
